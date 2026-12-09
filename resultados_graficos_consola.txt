@@ -1,0 +1,25 @@
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+corrplot 0.95 loaded
+Observaciones: 12810 | Variables: 10 
+
+OK 01_distribucion_respuestas.png
+OK 02_diagramas_caja.png
+OK 03_distribucion_puntuacion_total.png
+null device 
+          1 
+OK 04_matriz_correlaciones.png
+Warning message:
+Changing `diag$continuous` from "density" to "densityDiag". 
+OK 05_matriz_dispersion.png (muestra aleatoria de 4000 de 12810 filas)
+
+Graficos exportados en: graficos 

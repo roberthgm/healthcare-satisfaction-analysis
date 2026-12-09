@@ -1,0 +1,170 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{parskip}
+
+\definecolor{gris}{gray}{0.45}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\addto\captionsspanish{%
+  \renewcommand{\figurename}{Figura}
+  \renewcommand{\tablename}{Tabla}
+}
+
+\newcommand{\img}[2]{\includegraphics[width=#1\textwidth]{\detokenize{#2}}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{4cm}
+{\Huge\bfseries Interpretación de resultados\\[0.4em] Satisfacción en atención médica\par}
+\vspace{1.2cm}
+{\large Estudio descriptivo, correlacional y de consistencia interna\\[0.2em] sobre 10 ítems en escala Likert de 1 a 10\par}
+\vspace{2.5cm}
+{\normalsize
+Base de datos: \texttt{polo.xlsx}\\[0.3em]
+Muestra: 12\,810 respuestas \quad| \quad Ítems: 10 (a--j)\\
+Escala: Likert 1--10 \quad| \quad Alpha de Cronbach: 0.912\par}
+\vfill
+{\small\color{gris} Ejecutado con R 4.6.1 \quad| \quad 2 de octubre de 2026\par}
+\vspace{1cm}
+\end{titlepage}
+
+\section*{Alcance del análisis}
+
+Este informe interpreta la salida de los archivos \texttt{polo.r} y \texttt{polo\_graficos.r}, aplicados sobre el archivo \texttt{polo.xlsx}, que contiene 12\,810 respuestas a un cuestionario de 10 ítems valorados en una escala Likert del 1 al 10. El objetivo es describir el nivel de satisfacción GLOBAL, evaluar la calidad de los datos, comprobar que el cuestionario es internamente coherente y explorar qué dimensiones están más y menos cumplidas.
+
+El script original \texttt{polo.r} se ejecutó sin modificar. Como este script únicamente dibuja los gráficos y no los guarda en disco, se creó el script complementario \texttt{polo\_graficos.r}, que reproduce los mismos gráficos y los exporta como imágenes PNG en la carpeta \texttt{graficos/}. Toda la salida de consola de ambas ejecuciones quedó guardada en los archivos \texttt{resultados\_consola.txt} y \texttt{resultados\_graficos\_consola.txt}; los tres archivos CSV de estadísticos, correlaciones y valores atípicos quedaron igualmente exportados.
+
+\section*{Calidad de los datos}
+
+La base de datos es impecable: \textbf{n} = 12\,810 respuestas, 10 variables, todas ellas numéricas y con exactamente 10 valores únicos por ítem, correspondientes a la escala 1 a 10. \textbf{No hay ni un solo valor faltante} en el conjunto de la matriz, de modo que no fue necesario recurrir a la imputación ni a la eliminación de casos.
+
+El control de duplicados detectó 1\,229 filas repetidas, equivalentes al 9.59\,\% del total. Este dato debe interpretarse con cautela: en una escala de 1 a 10 con diez ítems existen diez mil millones de combinaciones de respuestas posibles, de modo que es esperable que miles de usuarios coincidan en su patrón de respuesta completo. Por tanto, estas repeticiones \emph{no son necesariamente registros duplicados por error de captura}. Lo razonable es verificar si corresponden a personas distintas que respondieron simultáneamente o a copias involuntarias durante la recolección.
+
+El criterio de Tukey (1.5 veces el rango intercuartílico) marcó 1\,528 registros como atípicos, concentrados en el ítem c (432 casos), el ítem d (269), el ítem b (192) y el ítem f (185). Es importante subrayar lo que este resultado \emph{no} significa. Como la escala está acotada entre 1 y 10 y el rango intercuartílico es de apenas 2 puntos, el umbral inferior del criterio cae en 3, mientras que el umbral superior siempre queda por encima del 10 teóricamente alcanzable. En consecuencia, todos los casos señalados son calificaciones bajas y nunca altas. El procedimiento no está detectando errores de captura, sino las peores experiencias vividas por los usuarios, que es precisamente el fenómeno de interés. En consecuencia, no procede eliminar estos casos: son información válida y son síntoma del problema que se quiere estudiar.
+
+Finalmente, la distribución de respuestas es simétrica en todos los ítems, con coeficientes de sesgo comprendidos entre -0.44 y -0.77 y sin curtosis extrema. No hay, por tanto, valores que distorsionen los promedios.
+
+\section*{Estadísticos descriptivos por ítem}
+
+Los resultados centrales de cada ítem se presentan en la Tabla 1. Las medias se mueven en un intervalo estrecho, entre 6.30 y 7.79 puntos, y las medianas entre 6 y 8, lo que indica un servicio percibido de forma moderadamente positiva y homogénea por parte de la población encuestada.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Estadísticos descriptivos de los diez ítems (n = 12\,810). DE = desviación estándar. Todos los ítems abarcan el rango completo de la escala, de 1 a 10.}
+\begin{tabular}{@{}l p{5.9cm} rrrrrr@{}}
+\toprule
+Ítem & Descripción & Media & DE & Med. & Q1 & Q3 \\
+\midrule
+a & Tiempo desde la petición de cita hasta la consulta & 6.30 & 2.08 & 6 & 5 & 8 \\
+b & Información brindada sobre el estado de salud & 7.13 & 1.71 & 7 & 6 & 8 \\
+c & Cumplimiento del horario de atención médica & 6.69 & 1.94 & 7 & 6 & 8 \\
+d & Atención del personal administrativo & 6.75 & 1.75 & 7 & 6 & 8 \\
+e & Trato del personal asistencial no médico & 7.02 & 1.64 & 7 & 6 & 8 \\
+f & Trato del personal médico & \textbf{7.79} & 1.58 & 8 & 7 & 9 \\
+g & Duración de la consulta & 7.18 & 1.71 & 7 & 6 & 8 \\
+h & Tiempo de espera para la atención & 6.42 & 1.99 & 7 & 6 & 8 \\
+I & Trámites administrativos & 6.37 & 1.87 & 6 & 5 & 8 \\
+j & Claridad de la explicación del tratamiento y pautas & \textbf{7.42} & 1.69 & 8 & 6 & 9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Lo mejor valorado por los usuarios es, sin excepción, el \textbf{trato humano}. El ítem f, referido al trato del personal médico, alcanza una media de 7.79 y es el único con mediana 8 y rango intercuartílico 7--9; le sigue el ítem j, sobre la claridad con que se explicó el tratamiento y las pautas, con una media de 7.42. Junto con el ítem e, son también los de menor dispersión, lo que apunta a una experiencia alta y además homogénea: prácticamente todos los usuarios comparten esa valoración positiva. Son los indicadores con menor margen de mejora de todo el cuestionario.
+
+En el extremo opuesto se sitúan los \textbf{tiempos de espera y el papeleo}. El ítem a, que mide el tiempo transcurrido desde la petición de cita hasta la fecha de consulta, obtiene la media más baja (6.30); le siguen los trámites administrativos (ítem I, 6.37) y el tiempo de espera del día de la atención (ítem h, 6.42). Son precisamente los únicos ítems cuya mediana es de 6 o menos, es decir, donde el usuario típico se sitúa por debajo del punto medio de la escala. Coincide además con una mayor dispersión: los ítems a, h e I son, junto con c, los que tienen mayor desviación estándar. El servicio funciona de forma desigual en el acceso y en los procesos administrativos, mientras que es homogéneo en el trato.
+
+El ítem a merece una atención aparte, porque es el más inestable de la serie: su desviación estándar alcanza 2.08 y su rango intercuartílico va de 5 a 8 puntos, el más amplio con diferencia. Hay usuarios que lo valoran con un 10 y otros con un 1. Esto significa que la espera hasta la cita no se vive de la misma forma para todos, y apunta a un problema de heterogeneidad real entre servicios, unidades o periodos. Es, con diferencia, el hallazgo más promising para una segmentación posterior.
+
+Conviene subrayar, en cambio, el tono general del resultado: ningún ítem baja de una media de 6.3 ni sube de 7.8. No se trata de un servicio con fallos catastróficos generalizados, sino de un servicio razonablemente bien valorado en el que el margen de mejora está concentrado en la logística del acceso.
+
+\section*{Puntuación total}
+
+La puntuación total, obtenida sumando los diez ítems, presenta un mínimo de 15, un primer cuartil de 60, una mediana de 69 y un tercer cuartil de 78, con un máximo de 100 puntos. La media es de 69.09 puntos con una desviación estándar de 13.54.
+
+La coincidencia entre la media y la mediana indica una distribución prácticamente simétrica. La mitad central de los usuarios se sitúa en el intervalo de 60 a 78 puntos. En los extremos son muy pocos: únicamente el 0.79\,\% de los usuarios alcanza la puntuación máxima de 100, y el 0.69\,\% obtiene 30 puntos o menos. La distribución de la puntuación total se representa en la Figura 3.
+
+\section*{Consistencia interna}
+
+El alpha de Cronbach calculado sobre los diez ítems es de \textbf{0.912}, un valor que corresponde a una consistencia interna excelente. La escala es, por tanto, fiable para comparar grupos, ordenar niveles de satisfacción y medir la evolución del servicio tras la aplicación de medidas de mejora.
+
+El análisis ítem a ítem confirma que la escala es equilibrada. Al eliminar cualquiera de los diez ítems, el alpha se sitúa entre 0.68 y 0.79, es decir, siempre por debajo del valor obtenido con la escala completa. Ningún ítem debe retirarse: todos aportan a la medición del constructo. El ítem a es el que más contribuye a la fiabilidad global, y el ítem c es el que menos. Conviene recordar, no obstante, que esta interpretación se apoya en la codificación actual de los ítems, y que el apartado de advertencias explica por qué la puntuación total debe usarse con precaución.
+
+\section*{Correlaciones entre ítems}
+
+Todas las correlaciones de Pearson entre pares de ítems son positivas y de magnitud moderada, con un rango que va de 0.376 a 0.691. Ninguna alcanza el umbral de 0.70, lo que tiene una lectura favorable: el cuestionario no contiene ítems redundantes entre sí. Al mismo tiempo, indica que no se está midiendo un constructo único y homogéneo, sino varias facetas de la experiencia que evolucionan con cierta autonomía.
+
+Las correlaciones más altas corresponden a pares que se mueven juntos de forma estrecha. La mayor es la que enlaza el trato médico (f) con la claridad de las explicaciones (j), con un coeficiente de 0.69; es inmediato sobre todo en aquello que un buen trato tiene que ver con una comunicación eficaz. Le siguen, con el mismo valor aproximado de 0.69, la relación entre la atención del personal administrativo (d) y el trato del personal asistencial no médico (e). Con 0.68 aparece el vínculo entre la información sobre el estado de salud (b) y la claridad del tratamiento (j), y con 0.67 la relación entre el cumplimiento del horario (c) y el tiempo de espera (h). Esta última tiene una lectura especialmente útil: el cumplimiento de la agenda y la espera del día son dos caras del mismo problema.
+
+En el extremo inferior, la correlación más débil es la que une la espera de la cita (a) con el trato médico (f), con 0.38, seguida del trato médico con los trámites administrativos (0.39) y de la espera de cita con la claridad de las explicaciones (0.40).
+
+De este mapa se desprenden tres bloques. El primero es un núcleo de \textbf{trato e información} muy cohesionado, formado por los ítems b, d, e, f y j, que se correlacionan entre sí entre 0.48 y 0.69: es el núcleo de la satisfacción y la parte mejor consolidada del servicio. El segundo es un bloque de \textbf{logística del tiempo}, en el que c y h aparecen fuertemente ligados y g se conecta a ellos de forma moderada. El tercero es el ítem a, que queda claramente aislado: es el que menos se correlaciona con el resto (entre 0.38 y 0.52), lo que indica que el tiempo de espera hasta la cita es una experiencia estructuralmente distinta y no derivada de la manera en que se atiende al paciente. Esta observación tiene una implicación práctica de primer orden: mejorar el trato no va a corregir la espera de la cita, porque son dos problemas con dos causas diferentes.
+
+\section*{Gráficos}
+
+La Figura 1 muestra la distribución de respuestas de cada ítem. Todas las distribuciones son unimodales, con forma aproximadamente simétrica y un pico en torno a las respuestas 6, 7 y 8. Ningún ítem muestra concentraciones extremas en los valores 1 o 10, lo que confirma que no se trata de respuestas polarizadas.
+
+\begin{figure}[htbp]
+\centering
+\img{0.98}{graficos/01_distribucion_respuestas.png}
+\caption{Distribución de respuestas por ítem. Escala Likert de 1 a 10, n = 12\,810.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\img{0.85}{graficos/02_diagramas_caja.png}
+\caption{Diagramas de caja por ítem. Se aprecian la mayor dispersión del ítem a y la mayor concentración en valores altos de los ítems f y j.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\img{0.78}{graficos/03_distribucion_puntuacion_total.png}
+\caption{Distribución de la puntuación total (rango de 10 a 100 puntos).}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\img{0.80}{graficos/04_matriz_correlaciones.png}
+\caption{Matriz de correlación de Pearson entre los diez ítems. Las correlaciones más altas se concentran en el bloque de trato e información.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\img{0.88}{graficos/05_matriz_dispersion.png}
+\caption{Matriz de dispersión de los pares de ítems (muestra aleatoria de 4\,000 respuestas). La nube de puntos aparece dispersa y sin patrones no lineales marcados, lo que respalda el uso del coeficiente de Pearson.}
+\end{figure}
+
+\section*{Advertencias sobre la interpretación}
+
+Antes de utilizar la puntuación total como indicador global de satisfacción es imprescindible señalar un problema de diseño del cuestionario. Cinco de los diez ítems no comparten la misma polaridad que el resto, lo que contamina tanto la puntuación total como el cálculo del alpha.
+
+Los ítems \textbf{a} (tiempo desde la petición de cita) y \textbf{h} (tiempo de espera para la atención) tienen polaridad invertida: en ellos una puntuación alta significa peor servicio. El ítem \textbf{g} (duración de la consulta) es ambiguo, porque una consulta más larga no es ni mejor ni peor en sí misma. El ítem \textbf{I} (trámites administrativos) también es ambiguo, ya que no queda claro si se pide rapidez o si un 10 significa trámites impecables o mucho papeleo. Finalmente, el ítem \textbf{c} es correcto, pero se confundirá fácilmente con el ítem h si no se explicita el distinction entre ambos.
+
+La consecuencia práctica es importante. Con la codificación actual, un paciente que espera mucho pero recibe un buen trato acumula puntuación alta en unos ítems y baja en otros, y termina con una puntuación total media; un paciente con trato parcial pero espera inmediata queda exactamente igual. La puntuación total no es, por tanto, un índice puro de satisfacción, sino una suma heterogénea. Con los datos actuales, la comparación entre ítems es válida, pero la puntuación global no debe publicarse como medida de satisfacción.
+
+La solución es sencilla y no exige volver a recopilar los datos: basta con invertir los ítems a y h mediante la transformación $11 - \mathrm{valor}$, y con reformular los enunciados de g e I en la versión definitiva del cuestionario (por ejemplo, ``Rapidez y facilidad de los trámites administrativos''). Hechas estas dos correcciones, la puntuación total se convierte en un índice de satisfacción legítimo y el análisis admite además un modelo factorial confirmatorio.
+
+\section*{Conclusiones}
+
+La \textbf{calidad del trato humano es el activo principal del servicio}. El trato del personal médico (7.79) y la claridad con que se explica el tratamiento (7.42) son los ítems mejor valorados y los de menor dispersión: se trata de una percepción muy alta y, sobre todo, consistente entre los usuarios. Prácticamente no hay margen de mejora en este terreno, y las acciones de formación en trato y en comunicación clínica rinden aquí mucho menos que en otros apartados.
+
+Las \textbf{cifras de tiempos y trámites son las verdaderas oportunidades de mejora}. La espera hasta la cita (6.30), los trámites administrativos (6.37) y la espera del día de la atención (6.42) concentran el peor desempeño y son los únicos ítems con mediana igual o inferior a 6. Además, el cumplimiento del horario y la espera del día correlacionan fuertemente entre sí (0.67), de modo que atacar la gestión de la agenda y la simplificación de los trámites atacaría un mismo frente común.
+
+La \textbf{espera hasta la cita es el problema más severo y a la vez más heterogéneo}. Reúne la media más baja (6.30), la desviación estándar más alta (2.08) y el menor vínculo con el resto del constructo. Todo apunta a un problema de gestión de agenda o de capacidad instalada, no de trato. Es el ítem que con más uriende conviene segmentar por unidad, servicio o periodo, porque la dispersión sugiere que hay situaciones muy distintas detrás de un mismo promedio.
+
+Por último, la \textbf{escala es fiable} (\textnormal{$\alpha$ = 0.912}) y no presenta redundancia entre ítems, por lo que es válida tanto para comparar grupos como para medir la evolución del servicio tras la aplicación de medidas correctoras. Con las correcciones de polaridad señaladas, admitiría además la construcción de un índice único de satisfacción.
+
+\end{document}

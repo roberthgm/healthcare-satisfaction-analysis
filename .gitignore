@@ -1,0 +1,11 @@
+# Generado para el portafolio
+.Rhistory
+.RData
+.Rproj.user/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
